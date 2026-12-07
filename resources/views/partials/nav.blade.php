@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title></title>
+    <title>App Name - @yield('title')</title>
 </head>
 <body>
     <nav>
-        <ul>
-            <li><a href="{{ route('articles.index') }}"> Articles</a></li>
-        </ul>
+        <a href="{{ route('articles.index') }}"> Articles</a>
     </nav>
 </body>
 </html>

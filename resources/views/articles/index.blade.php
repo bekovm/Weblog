@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@section('Weblog', 'Index page')</title>
         @extends('layouts.app')
-        <h1>Articles</h1>
+        
   </head>
     <body>
         @section('content')
-    <table>
-        <tr>
-            <th>Title</th>
-            <th>Content</th>
-            <th>Action</th>
-        </tr>
-    </table>
+        <h1>Weblog Articles</h1>
+
+        <table>
+            <tr>
+               <th>Titles</th>
+               <th>Content</th>
+               <th>Action</th>
+            </tr>
+            @foreach($articles as $article)
+            <tr>
+                <td>{{ $article->title }}</td>
+                <td>{{ $article->content }}</td>
+                <td>{{ $article->created_at }}</td>
+            </tr>
+            @endforeach
+        </table>
         @endsection
     </body>
 </html>
