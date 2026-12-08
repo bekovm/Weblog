@@ -12,8 +12,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        $articles = Article::all();
-        $articles = Article::orderBy('created_at', 'asc')->get();
+        $articles = Article::with('category')->orderBy('created_at', 'asc')->get();
         return view('articles.index', compact('articles'));
     }
 
@@ -37,31 +36,30 @@ class ArticleController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Article $article)
     {
-        //
+        return view('articles.show', compact('article'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Article $article)
     {
-        $edit = Article::find($id);
-        return view('articles.edit', compact('edit'));
+        $categories = Category::all();
+        return view('articles.edit', compact('article', 'categories'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Article $article)
     {
-        $article = Article::find($id);
         $article->title = $request->input('title');
         $article->content = $request->input('content');
         $article->category_id = $request->input('category_id');
         $article->save();
-        
+
         return redirect()->route('articles.index')->with('success', 'Article updated successfully');
     }
 
