@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/welcome', function () {
@@ -15,5 +16,6 @@ Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('a
 Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
 
 Route::get('/register', [RegisteredUserController::class, 'create'] ); 
+Route::post('/register', [RegisteredUserController::class, 'store'] );
 
 Route::redirect('/', '/articles');
