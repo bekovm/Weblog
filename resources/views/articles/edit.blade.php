@@ -7,14 +7,14 @@
     @extends('layouts.app')
 </head>
 <body>
-   @section('content') <form action="{{ route('articles.update', $edit->id) }}" method="POST">
+   @section('content') <form action="{{ route('articles.update', $article->id) }}" method="POST">
    @csrf
    @method('PUT')
    <label for="title">Article Title</label>
-   <input type="text" name="title" value="{{ $edit->title }}">
+   <input type="text" name="title" value="{{ $article->title }}">
     <br>
     <label for="content" center>Content</label>
-   <textarea cols="30" rows="10" name="content">{{ $edit->content}}</textarea>
+   <textarea cols="30" rows="10" name="content">{{ $article->content}}</textarea>
     <br>
     <button type="submit">Update button</button>
     </form>
