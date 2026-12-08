@@ -5,7 +5,8 @@
 </head>
 <body>
     <nav>
-        <a href="{{ route('articles.index') }}"> Articles</a>
+        <a href="{{ route('articles.index') }}">Articles</a>
+        <a href="{{ route('articles.create') }}">Create Articles</a>
     </nav>
 </body>
 </html>

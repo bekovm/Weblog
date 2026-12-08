@@ -21,6 +21,9 @@
                 <td>{{ $article->title }}</td>
                 <td>{{ $article->content }}</td>
                 <td>{{ $article->created_at }}</td>
+                <td>
+                    <a href="{{  route('articles.edit', $article->id) }}">Edit</a>
+                </td>
             </tr>
             @endforeach
         </table>

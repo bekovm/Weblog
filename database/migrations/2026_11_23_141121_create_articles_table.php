@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('content');
             $table->string('image_path');
             $table->timestamps();
+            $table->foreignId('category_id');
         });
     }
 

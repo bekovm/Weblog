@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Article;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -21,7 +22,8 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        return view('articles.create');
+        $categories = Category::all();
+        return view('articles.create', compact('categories'));
     }
 
     /**
@@ -45,7 +47,8 @@ class ArticleController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $edit = Article::find($id);
+        return view('articles.edit', compact('edit'));
     }
 
     /**
@@ -53,7 +56,13 @@ class ArticleController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $article = Article::find($id);
+        $article->title = $request->input('title');
+        $article->content = $request->input('content');
+        $article->category_id = $request->input('category_id');
+        $article->save();
+        
+        return redirect()->route('articles.index')->with('success', 'Article updated successfully');
     }
 
     /**

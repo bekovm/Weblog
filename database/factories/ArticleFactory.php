@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Article;
 use App\Models\User;
+use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -23,6 +24,9 @@ class ArticleFactory extends Factory
             'title' => $this->faker->word,
             'content' => $this->faker->sentence,
             'image_path' => $this->faker->word,
+            'created_at' => $this->faker->dateTime,
+            'updated_at' => $this->faker->dateTime,
+            "category_id" => Category::inRandomOrder()->first()->id,
         ];
     }
 }

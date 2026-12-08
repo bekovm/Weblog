@@ -7,6 +7,9 @@
     @extends('layouts.app')
 </head>
 <body>
+    @section('content')
+    <h1>Create Article</h1>
     
+    @endsection
 </body>
 </html>
