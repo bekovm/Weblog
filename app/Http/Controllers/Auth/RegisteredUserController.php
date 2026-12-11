@@ -33,6 +33,6 @@ class RegisteredUserController extends Controller
         // Log them in
         Auth::login($users);
         // Redirect home
-        return redirect('/', '/articles');
+        return redirect('/articles');
     }
 }
