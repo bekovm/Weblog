@@ -2,6 +2,10 @@
 @extends('layouts.app')
 @section('content')
 <h1>Register</h1>
-<p>Here is the registration page</p>
+<form action="/register" method="POST">
+    @csrf
+    <label for="name">Name</label>
+    <input name="name" placeholder="Full Name" required /> 
+</form>
 
 @endsection
